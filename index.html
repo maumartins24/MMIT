@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MMIT — Mauricio Martins IT • Sites & Soluções Digitais</title>
+<meta name="description" content="Desenvolvimento de sites modernos para clínicas, escritórios e pequenas empresas. Landing pages, sites institucionais e sistemas web sob medida." />
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,10 +17,10 @@
      🎨 PALETA NEON BLACK
      ============================================ */
   :root {
-    --black:        #0a0a0a;       /* preto profundo (fundo) */
-    --black-2:      #111111;       /* preto secundário (cards) */
-    --black-3:      #1a1a1a;       /* preto elevado */
-    --neon:         #c6ff00;       /* neon principal (verde-limão tech) */
+    --black:        #0a0a0a;
+    --black-2:      #111111;
+    --black-3:      #1a1a1a;
+    --neon:         #c6ff00;
     --neon-soft:    rgba(198,255,0,.12);
     --neon-glow:    rgba(198,255,0,.4);
     --line:         #1f1f1f;
@@ -43,7 +44,6 @@
     overflow-x: hidden;
   }
 
-  /* Grid de fundo (efeito tech) */
   body::before {
     content: '';
     position: fixed;
@@ -284,59 +284,263 @@
     font-size: 16px;
   }
 
-  /* ============ SERVIÇOS ============ */
-  .services-grid {
+  /* ============ PACOTES / PRICING ============ */
+  .pricing-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: var(--line);
+    gap: 24px;
+    align-items: stretch;
+  }
+  .price-card {
+    background: var(--black-2);
     border: 1px solid var(--line);
     border-radius: 8px;
-    overflow: hidden;
-  }
-  .service-card {
-    background: var(--black-2);
-    padding: 40px;
-    transition: background .3s;
-    position: relative;
-    cursor: default;
-    min-height: 320px;
+    padding: 40px 32px;
     display: flex;
     flex-direction: column;
+    position: relative;
+    transition: all .3s;
   }
-  .service-card:hover {
-    background: var(--black-3);
+  .price-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--line-2);
   }
-  .service-card:hover .service-num { color: var(--neon); }
-  .service-num {
+  .price-card.featured {
+    border-color: var(--neon);
+    background: linear-gradient(180deg, var(--neon-soft) 0%, var(--black-2) 30%);
+  }
+  .price-card.featured:hover {
+    box-shadow: 0 20px 60px -20px var(--neon-glow);
+  }
+  .featured-badge {
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--neon);
+    color: var(--black);
     font-family: var(--font-mono);
-    font-size: 13px;
-    color: var(--text-dim);
-    margin-bottom: 24px;
-    transition: color .3s;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 5px 16px;
+    border-radius: 999px;
+    white-space: nowrap;
   }
-  .service-card h3 {
-    font-size: 24px;
-    font-weight: 600;
-    margin-bottom: 12px;
-    letter-spacing: -0.5px;
-  }
-  .service-card p {
-    color: var(--text-soft);
-    font-size: 15px;
-    margin-bottom: 24px;
-    flex: 1;
-  }
-  .service-price {
+  .price-card .pkg-name {
     font-family: var(--font-mono);
     font-size: 13px;
     color: var(--neon);
-    padding-top: 20px;
-    border-top: 1px dashed var(--line-2);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 16px;
+  }
+  .price-card .pkg-price {
+    font-size: 44px;
+    font-weight: 700;
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .price-card .pkg-price small {
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--text-soft);
+    letter-spacing: 0;
+  }
+  .price-card .pkg-desc {
+    font-size: 14px;
+    color: var(--text-soft);
+    margin-bottom: 28px;
+    min-height: 44px;
+  }
+  .price-card ul {
+    list-style: none;
+    flex: 1;
+    margin-bottom: 28px;
+  }
+  .price-card ul li {
+    font-size: 14px;
+    color: var(--text-soft);
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--line);
+    display: flex;
+    align-items: start;
+    gap: 10px;
+  }
+  .price-card ul li::before {
+    content: '▸';
+    color: var(--neon);
+    flex-shrink: 0;
+  }
+  .price-card .pkg-deadline {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 20px;
+  }
+  .price-card .pkg-deadline strong { color: var(--text); }
+  .price-card .btn { width: 100%; justify-content: center; }
+  @media (max-width: 900px) {
+    .pricing-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+  }
+
+  /* ============ SISTEMAS SOB MEDIDA ============ */
+  .custom-banner {
+    margin-top: 48px;
+    background: var(--black-2);
+    border: 1px solid var(--neon);
+    border-radius: 8px;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 40px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .custom-banner::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, var(--neon-soft) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .custom-banner h3 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+  .custom-banner h3 span { color: var(--neon); }
+  .custom-banner > div:first-child p {
+    color: var(--text-soft);
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+  .custom-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .custom-tags span {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 5px 12px;
+    border: 1px solid var(--line-2);
+    border-radius: 4px;
+    color: var(--text-soft);
+  }
+  .custom-price-box {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  .custom-price-box .from {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .custom-price-box .price {
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -2px;
+    color: var(--neon);
+    margin: 4px 0 16px;
   }
   @media (max-width: 860px) {
-    .services-grid { grid-template-columns: 1fr; }
+    .custom-banner { grid-template-columns: 1fr; }
   }
+
+  /* ============ ADICIONAIS + MANUTENÇÃO ============ */
+  .extras-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 24px;
+    margin-top: 24px;
+  }
+  .extras-card, .maint-card {
+    background: var(--black-2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 36px;
+  }
+  .extras-card h3, .maint-card h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .extras-card h3::before { content: '+'; color: var(--neon); font-family: var(--font-mono); font-size: 24px; }
+  .extra-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 14px;
+  }
+  .extra-row:last-child { border-bottom: none; }
+  .extra-row .name { color: var(--text-soft); }
+  .extra-row .val {
+    font-family: var(--font-mono);
+    color: var(--neon);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .maint-card {
+    border-color: var(--line-2);
+    display: flex;
+    flex-direction: column;
+  }
+  .maint-card .maint-price {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    color: var(--neon);
+    margin-bottom: 4px;
+  }
+  .maint-card .maint-price small {
+    font-size: 15px;
+    color: var(--text-soft);
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  .maint-card ul { list-style: none; flex: 1; margin: 20px 0; }
+  .maint-card ul li {
+    font-size: 14px;
+    color: var(--text-soft);
+    padding: 7px 0;
+    display: flex;
+    gap: 10px;
+  }
+  .maint-card ul li::before { content: '✓'; color: var(--neon); }
+  @media (max-width: 860px) {
+    .extras-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Pagamento */
+  .payment-note {
+    margin-top: 24px;
+    padding: 20px 28px;
+    border: 1px dashed var(--line-2);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-soft);
+  }
+  .payment-note strong { color: var(--neon); }
+  .payment-note .sep { color: var(--text-dim); }
 
   /* ============ PROJETOS ============ */
   .projects {
@@ -402,7 +606,7 @@
     .project-row .tag, .project-row .year { display: none; }
   }
 
-  /* ============ STACK / TECH ============ */
+  /* ============ STACK ============ */
   .stack {
     display: flex;
     flex-wrap: wrap;
@@ -686,13 +890,10 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* Scrollbar custom */
   ::-webkit-scrollbar { width: 10px; }
   ::-webkit-scrollbar-track { background: var(--black); }
   ::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 4px; }
   ::-webkit-scrollbar-thumb:hover { background: var(--neon); }
-
-  /* Selection */
   ::selection { background: var(--neon); color: var(--black); }
 </style>
 </head>
@@ -708,7 +909,7 @@
         MMIT<span>_</span>
       </a>
       <div class="nav-links">
-        <a href="#servicos">/servicos</a>
+        <a href="#pacotes">/pacotes</a>
         <a href="#projetos">/projetos</a>
         <a href="#processo">/processo</a>
         <a href="#contato">/contato</a>
@@ -729,14 +930,14 @@
         </h1>
         <p class="lead fade-in delay-2">
           Sou <strong>Mauricio Martins</strong>, dev por trás da <strong>MMIT</strong>.
-          Crio landing pages, sites e sistemas web que transformam visitantes em clientes —
+          Desenvolvo sites modernos para clínicas, escritórios e pequenas empresas —
           rápido de entregar, fácil de manter, feito pra converter.
         </p>
         <div class="cta-row fade-in delay-3">
           <a :href="whatsappLink" target="_blank" class="btn btn-primary">
             ▶ Iniciar projeto
           </a>
-          <a href="#projetos" class="btn btn-ghost">Ver trabalhos</a>
+          <a href="#pacotes" class="btn btn-ghost">Ver pacotes e preços</a>
         </div>
 
         <div class="hero-meta">
@@ -746,11 +947,11 @@
           </div>
           <div class="meta-item">
             <div class="label">// Entrega</div>
-            <div class="value"><span class="accent">3 a 7</span> dias</div>
+            <div class="value">A partir de <span class="accent">7 dias</span></div>
           </div>
           <div class="meta-item">
             <div class="label">// Localização</div>
-            <div class="value">Brasil · <span class="accent">Remoto</span></div>
+            <div class="value">São Paulo · <span class="accent">Remoto</span></div>
           </div>
           <div class="meta-item">
             <div class="label">// Status</div>
@@ -761,28 +962,95 @@
     </div>
   </section>
 
-  <!-- ============ SERVIÇOS ============ -->
-  <section class="section" id="servicos">
+  <!-- ============ PACOTES & PREÇOS ============ -->
+  <section class="section" id="pacotes">
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="eyebrow">// 01 — O que entrego</div>
-          <h2>Soluções diretas, sem rodeios.</h2>
+          <div class="eyebrow">// 01 — Pacotes & preços</div>
+          <h2>Presença digital para pequenas empresas.</h2>
         </div>
-        <p>Cada projeto é pensado pra resolver um problema real do seu negócio. Sem floreio, sem feature inútil.</p>
+        <p>Preço fechado, escopo claro, prazo definido. Sem surpresa no final.</p>
       </div>
 
-      <div class="services-grid">
-        <div class="service-card" v-for="(s, i) in servicos" :key="i">
-          <div class="service-num">/{{ String(i+1).padStart(2,'0') }}</div>
-          <h3>{{ s.titulo }}</h3>
-          <p>{{ s.descricao }}</p>
-          <div class="service-price">{{ s.preco }}</div>
+      <div class="pricing-grid">
+        <div
+          class="price-card"
+          :class="{ featured: p.destaque }"
+          v-for="(p, i) in pacotes"
+          :key="i"
+        >
+          <div class="featured-badge" v-if="p.destaque">Mais escolhido</div>
+          <div class="pkg-name">{{ p.nome }}</div>
+          <div class="pkg-price">{{ p.preco }}</div>
+          <div class="pkg-desc">{{ p.descricao }}</div>
+          <ul>
+            <li v-for="item in p.itens" :key="item">{{ item }}</li>
+          </ul>
+          <div class="pkg-deadline">// Entrega: <strong>{{ p.prazo }}</strong></div>
+          <a :href="whatsLinkPacote(p.nome)" target="_blank" class="btn" :class="p.destaque ? 'btn-primary' : 'btn-ghost'">
+            Contratar {{ p.nome }}
+          </a>
         </div>
       </div>
 
-      <div class="stack">
-        <div class="stack-item" v-for="t in techs" :key="t">{{ t }}</div>
+      <!-- Sistemas sob medida -->
+      <div class="custom-banner">
+        <div>
+          <h3>Sistemas Web e Projetos <span>Sob Medida</span></h3>
+          <p>Desenvolvimento personalizado conforme o escopo do seu projeto.</p>
+          <div class="custom-tags">
+            <span>Painéis administrativos</span>
+            <span>Dashboards</span>
+            <span>CRM</span>
+            <span>Sistemas internos</span>
+            <span>Controle financeiro</span>
+            <span>Cadastros e automações</span>
+          </div>
+        </div>
+        <div class="custom-price-box">
+          <div class="from">A partir de</div>
+          <div class="price">R$ 4.990</div>
+          <a :href="whatsLinkPacote('Sistema Sob Medida')" target="_blank" class="btn btn-primary">
+            ▶ Falar sobre meu projeto
+          </a>
+        </div>
+      </div>
+
+      <!-- Adicionais + Manutenção -->
+      <div class="extras-grid">
+        <div class="extras-card">
+          <h3>Serviços Adicionais</h3>
+          <div class="extra-row" v-for="(a, i) in adicionais" :key="i">
+            <span class="name">{{ a.nome }}</span>
+            <span class="val">{{ a.preco }}</span>
+          </div>
+        </div>
+
+        <div class="maint-card">
+          <h3>🛡️ Plano de Manutenção</h3>
+          <div class="maint-price">R$ 197<small>/mês</small></div>
+          <ul>
+            <li>Atualizações de conteúdo</li>
+            <li>Correções e ajustes</li>
+            <li>Backup</li>
+            <li>Suporte via WhatsApp</li>
+            <li>Monitoramento do site</li>
+          </ul>
+          <a :href="whatsLinkPacote('Plano de Manutenção')" target="_blank" class="btn btn-ghost" style="width:100%; justify-content:center;">
+            Assinar manutenção
+          </a>
+        </div>
+      </div>
+
+      <!-- Pagamento -->
+      <div class="payment-note">
+        <span>// Forma de pagamento:</span>
+        <span><strong>50%</strong> na contratação</span>
+        <span class="sep">·</span>
+        <span><strong>50%</strong> na entrega</span>
+        <span class="sep">·</span>
+        <span>Pix ou transferência bancária</span>
       </div>
     </div>
   </section>
@@ -807,6 +1075,10 @@
           <div class="project-arrow">→</div>
         </a>
       </div>
+
+      <div class="stack">
+        <div class="stack-item" v-for="t in techs" :key="t">{{ t }}</div>
+      </div>
     </div>
   </section>
 
@@ -816,9 +1088,9 @@
       <div class="section-head">
         <div>
           <div class="eyebrow">// 03 — Como funciona</div>
-          <h2>Do briefing ao no ar em dias.</h2>
+          <h2>Do briefing ao no ar.</h2>
         </div>
-        <p>Processo enxuto, comunicação direta no WhatsApp, entrega rápida.</p>
+        <p>Processo enxuto, comunicação direta no WhatsApp, entrega no prazo combinado.</p>
       </div>
 
       <div class="process-grid">
@@ -849,9 +1121,9 @@
     <div class="container">
       <div class="form-grid">
         <div>
-          <div class="eyebrow" style="font-family: var(--font-mono); font-size: 12px; color: var(--neon); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px;">// 04 — Contato</div>
+          <div style="font-family: var(--font-mono); font-size: 12px; color: var(--neon); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px;">// 04 — Contato</div>
           <h2>Me conta sobre seu projeto.</h2>
-          <p>Preencha o formulário ou chame direto no WhatsApp. Respondo em até <strong style="color: var(--neon)">2 horas</strong> em horário comercial.</p>
+          <p>Preencha o formulário ou chame direto no WhatsApp. Respondo no mesmo dia em horário comercial.</p>
 
           <div class="contact-info">
             <div class="contact-info-item">
@@ -883,14 +1155,16 @@
               <input type="tel" v-model="form.telefone" required placeholder="(00) 00000-0000" />
             </div>
             <div class="form-group">
-              <label>// Tipo de projeto</label>
+              <label>// Pacote de interesse</label>
               <select v-model="form.tipo" required>
                 <option value="">Selecione...</option>
-                <option>Landing Page</option>
-                <option>Site Institucional</option>
-                <option>Sistema Web</option>
-                <option>Ajuste / Manutenção</option>
-                <option>Outro</option>
+                <option>Pacote Essencial — R$ 1.190</option>
+                <option>Pacote Profissional — R$ 1.990</option>
+                <option>Pacote Premium — R$ 3.490</option>
+                <option>Sistema Sob Medida</option>
+                <option>Landing Page para campanha — R$ 790</option>
+                <option>Plano de Manutenção — R$ 197/mês</option>
+                <option>Outro / Não sei ainda</option>
               </select>
             </div>
             <div class="form-group">
@@ -923,28 +1197,27 @@
 
       <div class="footer-grid">
         <div>
-          <h4>// MMIT</h4>
-          <p>Mauricio Martins IT — sites, sistemas e soluções digitais que ajudam negócios a vender mais.</p>
+          <h4>// MMIT — MT Tecnologia</h4>
+          <p>Desenvolvimento de sites modernos para clínicas, escritórios e pequenas empresas.</p>
         </div>
         <div>
           <h4>// Navegação</h4>
-          <a href="#servicos">Serviços</a>
+          <a href="#pacotes">Pacotes & Preços</a>
           <a href="#projetos">Projetos</a>
           <a href="#processo">Processo</a>
           <a href="#contato">Contato</a>
         </div>
         <div>
           <h4>// Conecte-se</h4>
-          <a :href="whatsappLink" target="_blank">WhatsApp</a>
-          <a :href="'mailto:'+contato.email">Email</a>
+          <a :href="whatsappLink" target="_blank">WhatsApp: (11) 99424-6819</a>
+          <a :href="'mailto:'+contato.email">{{ contato.email }}</a>
           <a :href="contato.github" target="_blank">GitHub</a>
-          <a :href="contato.linkedin" target="_blank">LinkedIn</a>
         </div>
       </div>
 
       <div class="footer-bottom">
         <div>© 2026 MMIT — Todos os direitos reservados</div>
-        <div>Construído com Vue · Hospedado com 💚</div>
+        <div>Construído com Vue · São Paulo, SP</div>
       </div>
     </div>
   </footer>
@@ -956,68 +1229,99 @@ const { createApp, computed, ref, reactive } = Vue;
 
 createApp({
   setup() {
-    /* ============ DADOS DO MMIT ============ */
+    /* ============ CONTATO (dados reais) ============ */
     const contato = reactive({
-      whatsapp: "5511999999999",            // ⚠️ TROQUE pelo seu número (sem +, com DDI 55)
-      whatsappDisplay: "+55 (11) 99999-9999",
-      email: "contato@mmit.dev",            // ⚠️ TROQUE
-      github: "https://github.com/mmit",    // ⚠️ TROQUE
-      githubDisplay: "github.com/mmit",
-      linkedin: "https://linkedin.com/in/mauricio-martins"
+      whatsapp: "5511994246819",
+      whatsappDisplay: "+55 (11) 99424-6819",
+      email: "mauriciob.martins@hotmail.com",
+      github: "https://github.com/maumartins24/",
+      githubDisplay: "github.com/maumartins24"
     });
 
-    const servicos = ref([
+    /* ============ PACOTES ============ */
+    const pacotes = ref([
       {
-        titulo: "Landing Page",
-        descricao: "Página única focada em conversão. Botão WhatsApp, formulário, design moderno. Ideal pra divulgar serviço ou produto.",
-        preco: "A partir de R$ 300"
+        nome: "Essencial",
+        preco: "R$ 1.190",
+        descricao: "Para profissionais e empresas que precisam de uma presença digital simples e profissional.",
+        itens: [
+          "Landing Page personalizada",
+          "Layout responsivo",
+          "Botão de WhatsApp",
+          "Formulário de contato",
+          "Mapa de localização",
+          "Integração com Instagram",
+          "Otimização básica para Google (SEO)",
+          "Hospedagem e domínio por conta do cliente"
+        ],
+        prazo: "7 dias úteis",
+        destaque: false
       },
       {
-        titulo: "Site Institucional",
-        descricao: "Múltiplas páginas, blog, área de serviços, integração com WhatsApp e Google Analytics. Pra negócios que querem presença sólida.",
-        preco: "A partir de R$ 800"
+        nome: "Profissional",
+        preco: "R$ 1.990",
+        descricao: "Para clínicas, escritórios e empresas que desejam transmitir mais credibilidade.",
+        itens: [
+          "Até 5 páginas (Início, Sobre, Serviços, Contato...)",
+          "Botão de WhatsApp",
+          "Formulário de contato",
+          "Google Maps",
+          "Integração com redes sociais",
+          "Site responsivo",
+          "SEO básico"
+        ],
+        prazo: "15 dias úteis",
+        destaque: true
       },
       {
-        titulo: "Sistema Web",
-        descricao: "Painéis administrativos, dashboards, sistemas de cadastro, automações. Sob medida pra cada operação.",
-        preco: "Sob consulta"
-      },
-      {
-        titulo: "Ajustes & Melhorias",
-        descricao: "Seu site precisa de uma reforma? Adicionar botão WhatsApp, corrigir formulário, melhorar layout. Resolve em horas.",
-        preco: "A partir de R$ 80"
-      },
-      {
-        titulo: "Otimização & SEO",
-        descricao: "Site lento ou invisível no Google? Otimização de performance, SEO técnico e configuração de Analytics.",
-        preco: "A partir de R$ 250"
-      },
-      {
-        titulo: "Suporte Mensal",
-        descricao: "Manutenção contínua, atualizações de conteúdo, backups, monitoramento. Seu site sempre no ar e atualizado.",
-        preco: "A partir de R$ 150/mês"
+        nome: "Premium",
+        preco: "R$ 3.490",
+        descricao: "Para empresas que desejam uma presença digital mais completa.",
+        itens: [
+          "Até 10 páginas",
+          "Design exclusivo",
+          "Blog ou área de artigos",
+          "SEO avançado",
+          "Formulários personalizados",
+          "Integrações adicionais",
+          "Animações e recursos modernos",
+          "Suporte por 30 dias após a entrega"
+        ],
+        prazo: "25 dias úteis",
+        destaque: false
       }
     ]);
 
+    /* ============ ADICIONAIS ============ */
+    const adicionais = ref([
+      { nome: "Landing Page para campanhas", preco: "R$ 790" },
+      { nome: "Página extra", preco: "R$ 250" },
+      { nome: "Blog", preco: "R$ 500" },
+      { nome: "Otimização SEO", preco: "R$ 690" },
+      { nome: "Identidade visual e logotipo", preco: "A partir de R$ 500" }
+    ]);
+
+    /* ============ STACK ============ */
     const techs = ref([
-      "Vue.js", "Node.js", "JavaScript", "TypeScript",
-      "HTML5", "CSS3", "Tailwind", "Git",
-      "MongoDB", "PostgreSQL", "REST APIs", "Vercel"
+      "Vue.js", "Nuxt", "Node.js", "NestJS", "TypeScript", "Python",
+      "PostgreSQL", "MySQL", "MongoDB", "Docker", "GCP", "Vercel"
     ]);
 
+    /* ============ PROJETOS ============ */
     const projetos = ref([
-      { nome: "Landing — Barbearia Estilo", tipo: "Landing Page", ano: "2025" },
-      { nome: "Site — Advocacia M&T", tipo: "Institucional", ano: "2025" },
-      { nome: "Sistema — Controle Interno", tipo: "Sistema Web", ano: "2024" },
-      { nome: "Landing — Lanchonete do Bairro", tipo: "Landing Page", ano: "2024" },
-      { nome: "Portfolio — MMIT", tipo: "Portfolio", ano: "2024" }
+      { nome: "M&T Tecnologia Jurídica", tipo: "Plataforma · Vue 3", ano: "2025" },
+      { nome: "Plataforma de Helpdesk TI", tipo: "Sistema Web · Node", ano: "2025" },
+      { nome: "Dashboard de Campanhas", tipo: "Sistema Web · NestJS + Vue", ano: "2025" },
+      { nome: "Site Institucional — Terreiro Ogum 7 Lanças", tipo: "Institucional · Nuxt 3", ano: "2024" },
+      { nome: "HARDWOOD — Estatísticas NBA", tipo: "Web App · FastAPI", ano: "2024" }
     ]);
 
+    /* ============ PROCESSO ============ */
     const processo = ref([
       { titulo: "Briefing", descricao: "Conversa inicial pelo WhatsApp pra entender seu negócio e objetivo." },
-      { titulo: "Proposta", descricao: "Envio escopo, prazo e valor. Aprovou? Começamos no mesmo dia." },
+      { titulo: "Proposta", descricao: "Envio escopo, prazo e valor fechado. Aprovou? 50% e começamos." },
       { titulo: "Desenvolvimento", descricao: "Construo o site com atualizações constantes pra você acompanhar." },
-      { titulo: "Entrega", descricao: "Site no ar, hospedagem configurada e treinamento de uso incluso." }
+      { titulo: "Entrega", descricao: "Site no ar, 50% restante na entrega e treinamento de uso incluso." }
     ]);
 
     /* ============ LÓGICA ============ */
@@ -1029,11 +1333,16 @@ createApp({
       return `https://wa.me/${contato.whatsapp}?text=${msg}`;
     });
 
+    function whatsLinkPacote(nome) {
+      const msg = encodeURIComponent(`Olá Mauricio! Tenho interesse no pacote ${nome}. Pode me passar mais detalhes?`);
+      return `https://wa.me/${contato.whatsapp}?text=${msg}`;
+    }
+
     function enviarFormulario() {
       const texto = `*Novo contato — MMIT*%0A%0A` +
                     `*Nome:* ${form.nome}%0A` +
                     `*WhatsApp:* ${form.telefone}%0A` +
-                    `*Tipo:* ${form.tipo}%0A` +
+                    `*Pacote:* ${form.tipo}%0A` +
                     `*Mensagem:* ${form.mensagem || '-'}`;
       const url = `https://wa.me/${contato.whatsapp}?text=${texto}`;
 
@@ -1045,7 +1354,10 @@ createApp({
       }, 600);
     }
 
-    return { contato, servicos, techs, projetos, processo, form, enviado, whatsappLink, enviarFormulario };
+    return {
+      contato, pacotes, adicionais, techs, projetos, processo,
+      form, enviado, whatsappLink, whatsLinkPacote, enviarFormulario
+    };
   }
 }).mount('#app');
 </script>
