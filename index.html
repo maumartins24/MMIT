@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MMIT — Mauricio Martins IT • Sites & Soluções Digitais</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+
+<style>
+  /* ============================================
+     🎨 PALETA NEON BLACK
+     ============================================ */
+  :root {
+    --black:        #0a0a0a;       /* preto profundo (fundo) */
+    --black-2:      #111111;       /* preto secundário (cards) */
+    --black-3:      #1a1a1a;       /* preto elevado */
+    --neon:         #c6ff00;       /* neon principal (verde-limão tech) */
+    --neon-soft:    rgba(198,255,0,.12);
+    --neon-glow:    rgba(198,255,0,.4);
+    --line:         #1f1f1f;
+    --line-2:       #2a2a2a;
+    --text:         #f5f5f5;
+    --text-soft:    #888;
+    --text-dim:     #555;
+
+    --font-display: 'Space Grotesk', -apple-system, sans-serif;
+    --font-mono:    'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-display);
+    background: var(--black);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Grid de fundo (efeito tech) */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: .35;
+    pointer-events: none;
+    z-index: 0;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ============ NAV ============ */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(10,10,10,.7);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 0;
+  }
+  .logo {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.5px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .logo-dot {
+    width: 10px; height: 10px;
+    background: var(--neon);
+    border-radius: 2px;
+    box-shadow: 0 0 12px var(--neon-glow);
+    animation: blink 2s infinite;
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .4; }
+  }
+  .logo span { color: var(--neon); }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-size: 14px; font-weight: 500;
+    color: var(--text-soft);
+    transition: color .2s;
+    font-family: var(--font-mono);
+  }
+  .nav-links a:hover { color: var(--neon); }
+  .nav-cta {
+    font-family: var(--font-mono);
+    background: var(--neon); color: var(--black);
+    padding: 10px 20px; border-radius: 4px;
+    font-size: 13px; font-weight: 700;
+    transition: transform .2s, box-shadow .2s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .nav-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px var(--neon-glow);
+  }
+  @media (max-width: 720px) {
+    .nav-links { display: none; }
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    padding: 120px 0 100px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-glow {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, var(--neon-soft) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 900px; }
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--neon);
+    margin-bottom: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    border: 1px solid var(--neon);
+    border-radius: 4px;
+    background: var(--neon-soft);
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--neon);
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .5; transform: scale(1.4); }
+  }
+  h1 {
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 700;
+    line-height: .95;
+    letter-spacing: -3px;
+    margin-bottom: 32px;
+  }
+  h1 .neon {
+    color: var(--neon);
+    font-style: italic;
+    font-weight: 500;
+    text-shadow: 0 0 30px var(--neon-glow);
+  }
+  h1 .strike {
+    position: relative;
+    display: inline-block;
+  }
+  h1 .strike::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    top: 50%;
+    height: 3px;
+    background: var(--neon);
+    box-shadow: 0 0 10px var(--neon-glow);
+  }
+  .hero p.lead {
+    font-size: 20px;
+    color: var(--text-soft);
+    max-width: 640px;
+    margin-bottom: 48px;
+  }
+  .hero p.lead strong { color: var(--text); font-weight: 500; }
+
+  .cta-row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 18px 32px;
+    border-radius: 4px;
+    font-weight: 700; font-size: 14px;
+    cursor: pointer; border: none;
+    transition: all .25s;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .btn-primary {
+    background: var(--neon); color: var(--black);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 40px var(--neon-glow);
+  }
+  .btn-ghost {
+    background: transparent; color: var(--text);
+    border: 1px solid var(--line-2);
+  }
+  .btn-ghost:hover {
+    border-color: var(--neon);
+    color: var(--neon);
+  }
+
+  .hero-meta {
+    margin-top: 80px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    position: relative;
+    z-index: 2;
+  }
+  .meta-item .label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .meta-item .value {
+    font-size: 16px;
+    color: var(--text);
+    font-weight: 500;
+  }
+  .meta-item .value .accent { color: var(--neon); }
+  @media (max-width: 720px) {
+    .hero-meta { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  }
+
+  /* ============ SEÇÃO PADRÃO ============ */
+  .section { padding: 100px 0; position: relative; }
+  .section-head {
+    margin-bottom: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .section-head .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--neon);
+    margin-bottom: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .section-head h2 {
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 700;
+    letter-spacing: -2px;
+    line-height: 1;
+    max-width: 600px;
+  }
+  .section-head p {
+    color: var(--text-soft);
+    max-width: 360px;
+    font-size: 16px;
+  }
+
+  /* ============ SERVIÇOS ============ */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .service-card {
+    background: var(--black-2);
+    padding: 40px;
+    transition: background .3s;
+    position: relative;
+    cursor: default;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+  }
+  .service-card:hover {
+    background: var(--black-3);
+  }
+  .service-card:hover .service-num { color: var(--neon); }
+  .service-num {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 24px;
+    transition: color .3s;
+  }
+  .service-card h3 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+  }
+  .service-card p {
+    color: var(--text-soft);
+    font-size: 15px;
+    margin-bottom: 24px;
+    flex: 1;
+  }
+  .service-price {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--neon);
+    padding-top: 20px;
+    border-top: 1px dashed var(--line-2);
+  }
+  @media (max-width: 860px) {
+    .services-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ============ PROJETOS ============ */
+  .projects {
+    background: var(--black-2);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .project-list {
+    border-top: 1px solid var(--line);
+  }
+  .project-row {
+    display: grid;
+    grid-template-columns: 60px 2fr 1.5fr 1fr 60px;
+    align-items: center;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+    transition: padding .3s;
+    gap: 20px;
+  }
+  .project-row:hover {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .project-row:hover .project-arrow {
+    color: var(--neon);
+    transform: translateX(8px);
+  }
+  .project-row:hover h3 { color: var(--neon); }
+  .project-num {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+  .project-row h3 {
+    font-size: 22px;
+    font-weight: 500;
+    transition: color .3s;
+    letter-spacing: -0.5px;
+  }
+  .project-row .tag {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-soft);
+  }
+  .project-row .year {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-dim);
+    text-align: right;
+  }
+  .project-arrow {
+    font-family: var(--font-mono);
+    font-size: 20px;
+    color: var(--text-dim);
+    transition: all .3s;
+    text-align: right;
+  }
+  @media (max-width: 720px) {
+    .project-row {
+      grid-template-columns: 30px 1fr 40px;
+      gap: 12px;
+    }
+    .project-row .tag, .project-row .year { display: none; }
+  }
+
+  /* ============ STACK / TECH ============ */
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .stack-item {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    padding: 8px 16px;
+    border: 1px solid var(--line-2);
+    border-radius: 4px;
+    color: var(--text-soft);
+    transition: all .2s;
+  }
+  .stack-item:hover {
+    border-color: var(--neon);
+    color: var(--neon);
+    background: var(--neon-soft);
+  }
+
+  /* ============ PROCESSO ============ */
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    counter-reset: step;
+  }
+  .step {
+    counter-increment: step;
+    padding: 32px 24px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--black-2);
+    transition: all .3s;
+    position: relative;
+  }
+  .step:hover {
+    border-color: var(--neon);
+    transform: translateY(-4px);
+  }
+  .step::before {
+    content: "0" counter(step);
+    font-family: var(--font-mono);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--neon);
+    display: block;
+    margin-bottom: 16px;
+    line-height: 1;
+  }
+  .step h4 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .step p {
+    font-size: 14px;
+    color: var(--text-soft);
+  }
+  @media (max-width: 860px) {
+    .process-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .process-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ============ CTA FINAL ============ */
+  .cta-section {
+    padding: 120px 0;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, var(--neon-soft) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-section .container { position: relative; z-index: 2; }
+  .cta-section h2 {
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 700;
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+  .cta-section h2 .neon {
+    color: var(--neon);
+    font-style: italic;
+    font-weight: 500;
+  }
+  .cta-section p {
+    font-size: 18px;
+    color: var(--text-soft);
+    max-width: 540px;
+    margin: 0 auto 40px;
+  }
+
+  /* ============ FORMULÁRIO ============ */
+  .form-section {
+    background: var(--black-2);
+    border-top: 1px solid var(--line);
+    padding: 100px 0;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .form-grid h2 {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+  .form-grid > div:first-child p {
+    color: var(--text-soft);
+    margin-bottom: 32px;
+  }
+  .contact-info {
+    margin-top: 40px;
+    border-top: 1px solid var(--line);
+    padding-top: 32px;
+  }
+  .contact-info-item {
+    margin-bottom: 20px;
+    font-family: var(--font-mono);
+  }
+  .contact-info-item .label {
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .contact-info-item .value {
+    font-size: 16px;
+    color: var(--text);
+  }
+  .contact-info-item .value:hover { color: var(--neon); }
+
+  .form-group { margin-bottom: 20px; }
+  .form-group label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    padding: 16px;
+    background: var(--black);
+    border: 1px solid var(--line-2);
+    border-radius: 4px;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 15px;
+    transition: border-color .2s;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    outline: none;
+    border-color: var(--neon);
+  }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-success {
+    padding: 16px;
+    background: var(--neon-soft);
+    border: 1px solid var(--neon);
+    color: var(--neon);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+  }
+  @media (max-width: 860px) {
+    .form-grid { grid-template-columns: 1fr; gap: 40px; }
+  }
+
+  /* ============ WHATSAPP FLOAT ============ */
+  .whats-float {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    width: 60px; height: 60px;
+    background: var(--neon);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--black);
+    box-shadow: 0 10px 30px var(--neon-glow);
+    z-index: 100;
+    transition: transform .2s;
+  }
+  .whats-float:hover { transform: scale(1.08); }
+  .whats-float svg { width: 32px; height: 32px; }
+  .whats-float::after {
+    content: '';
+    position: absolute; inset: -4px;
+    border-radius: 50%;
+    border: 2px solid var(--neon);
+    animation: ping 2s infinite;
+  }
+  @keyframes ping {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.5); opacity: 0; }
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: var(--black);
+    border-top: 1px solid var(--line);
+    padding: 60px 0 30px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+  footer h4 {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 20px;
+  }
+  footer p, footer a {
+    color: var(--text-soft);
+    font-size: 14px;
+    line-height: 2;
+    display: block;
+  }
+  footer a:hover { color: var(--neon); }
+  .footer-big {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 8vw, 80px);
+    font-weight: 700;
+    letter-spacing: -2px;
+    line-height: 1;
+    margin: 60px 0 40px;
+    color: var(--text);
+  }
+  .footer-big span { color: var(--neon); font-style: italic; font-weight: 500; }
+  .footer-bottom {
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  @media (max-width: 720px) {
+    .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+  }
+
+  /* ============ ANIMAÇÕES ============ */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp .9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+  .delay-1 { animation-delay: .15s; }
+  .delay-2 { animation-delay: .3s; }
+  .delay-3 { animation-delay: .45s; }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Scrollbar custom */
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--neon); }
+
+  /* Selection */
+  ::selection { background: var(--neon); color: var(--black); }
+</style>
+</head>
+
+<body>
+<div id="app">
+
+  <!-- ============ NAV ============ -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-dot"></span>
+        MMIT<span>_</span>
+      </a>
+      <div class="nav-links">
+        <a href="#servicos">/servicos</a>
+        <a href="#projetos">/projetos</a>
+        <a href="#processo">/processo</a>
+        <a href="#contato">/contato</a>
+      </div>
+      <a :href="whatsappLink" target="_blank" class="nav-cta">Solicitar orçamento</a>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="container">
+      <div class="hero-content">
+        <span class="hero-eyebrow fade-in">Disponível para novos projetos</span>
+        <h1 class="fade-in delay-1">
+          Sites e soluções <span class="neon">digitais</span><br>
+          que <span class="strike">parecem caros</span> <span class="neon">vendem</span>.
+        </h1>
+        <p class="lead fade-in delay-2">
+          Sou <strong>Mauricio Martins</strong>, dev por trás da <strong>MMIT</strong>.
+          Crio landing pages, sites e sistemas web que transformam visitantes em clientes —
+          rápido de entregar, fácil de manter, feito pra converter.
+        </p>
+        <div class="cta-row fade-in delay-3">
+          <a :href="whatsappLink" target="_blank" class="btn btn-primary">
+            ▶ Iniciar projeto
+          </a>
+          <a href="#projetos" class="btn btn-ghost">Ver trabalhos</a>
+        </div>
+
+        <div class="hero-meta">
+          <div class="meta-item">
+            <div class="label">// Stack</div>
+            <div class="value">Vue · Node · <span class="accent">Web</span></div>
+          </div>
+          <div class="meta-item">
+            <div class="label">// Entrega</div>
+            <div class="value"><span class="accent">3 a 7</span> dias</div>
+          </div>
+          <div class="meta-item">
+            <div class="label">// Localização</div>
+            <div class="value">Brasil · <span class="accent">Remoto</span></div>
+          </div>
+          <div class="meta-item">
+            <div class="label">// Status</div>
+            <div class="value"><span class="accent">●</span> Aceitando projetos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVIÇOS ============ -->
+  <section class="section" id="servicos">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">// 01 — O que entrego</div>
+          <h2>Soluções diretas, sem rodeios.</h2>
+        </div>
+        <p>Cada projeto é pensado pra resolver um problema real do seu negócio. Sem floreio, sem feature inútil.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card" v-for="(s, i) in servicos" :key="i">
+          <div class="service-num">/{{ String(i+1).padStart(2,'0') }}</div>
+          <h3>{{ s.titulo }}</h3>
+          <p>{{ s.descricao }}</p>
+          <div class="service-price">{{ s.preco }}</div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="stack-item" v-for="t in techs" :key="t">{{ t }}</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJETOS ============ -->
+  <section class="section projects" id="projetos">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">// 02 — Trabalhos selecionados</div>
+          <h2>Projetos recentes.</h2>
+        </div>
+        <p>Uma amostra do que tenho construído. Cada linha é um cliente que confiou no processo.</p>
+      </div>
+
+      <div class="project-list">
+        <a href="#contato" class="project-row" v-for="(p, i) in projetos" :key="i">
+          <div class="project-num">{{ String(i+1).padStart(2,'0') }}</div>
+          <h3>{{ p.nome }}</h3>
+          <div class="tag">{{ p.tipo }}</div>
+          <div class="year">{{ p.ano }}</div>
+          <div class="project-arrow">→</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESSO ============ -->
+  <section class="section" id="processo">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">// 03 — Como funciona</div>
+          <h2>Do briefing ao no ar em dias.</h2>
+        </div>
+        <p>Processo enxuto, comunicação direta no WhatsApp, entrega rápida.</p>
+      </div>
+
+      <div class="process-grid">
+        <div class="step" v-for="(p, i) in processo" :key="i">
+          <h4>{{ p.titulo }}</h4>
+          <p>{{ p.descricao }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>Tem um projeto?<br><span class="neon">Vamos conversar.</span></h2>
+      <p>Resposta no mesmo dia. Orçamento sem compromisso. Primeira conversa sempre gratuita.</p>
+      <div class="cta-row" style="justify-content: center;">
+        <a :href="whatsappLink" target="_blank" class="btn btn-primary">
+          ▶ Falar no WhatsApp
+        </a>
+        <a href="#contato" class="btn btn-ghost">Enviar formulário</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FORMULÁRIO ============ -->
+  <section class="form-section" id="contato">
+    <div class="container">
+      <div class="form-grid">
+        <div>
+          <div class="eyebrow" style="font-family: var(--font-mono); font-size: 12px; color: var(--neon); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px;">// 04 — Contato</div>
+          <h2>Me conta sobre seu projeto.</h2>
+          <p>Preencha o formulário ou chame direto no WhatsApp. Respondo em até <strong style="color: var(--neon)">2 horas</strong> em horário comercial.</p>
+
+          <div class="contact-info">
+            <div class="contact-info-item">
+              <div class="label">// WhatsApp</div>
+              <a :href="whatsappLink" target="_blank" class="value">{{ contato.whatsappDisplay }}</a>
+            </div>
+            <div class="contact-info-item">
+              <div class="label">// Email</div>
+              <a :href="'mailto:'+contato.email" class="value">{{ contato.email }}</a>
+            </div>
+            <div class="contact-info-item">
+              <div class="label">// GitHub</div>
+              <a :href="contato.github" target="_blank" class="value">{{ contato.githubDisplay }}</a>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div v-if="enviado" class="form-success">
+            ▶ Mensagem enviada. Abrindo WhatsApp...
+          </div>
+          <form @submit.prevent="enviarFormulario">
+            <div class="form-group">
+              <label>// Nome</label>
+              <input type="text" v-model="form.nome" required placeholder="Seu nome" />
+            </div>
+            <div class="form-group">
+              <label>// WhatsApp</label>
+              <input type="tel" v-model="form.telefone" required placeholder="(00) 00000-0000" />
+            </div>
+            <div class="form-group">
+              <label>// Tipo de projeto</label>
+              <select v-model="form.tipo" required>
+                <option value="">Selecione...</option>
+                <option>Landing Page</option>
+                <option>Site Institucional</option>
+                <option>Sistema Web</option>
+                <option>Ajuste / Manutenção</option>
+                <option>Outro</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>// Descreva o projeto</label>
+              <textarea v-model="form.mensagem" placeholder="Conta um pouco sobre o que você precisa..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              ▶ Enviar mensagem
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHATSAPP FLOAT ============ -->
+  <a :href="whatsappLink" target="_blank" class="whats-float" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.88 11.9L4 20l4.2-1.1a7.93 7.93 0 0 0 3.84.98h.01a7.94 7.94 0 0 0 5.55-13.56zM12.05 18.5h-.01a6.6 6.6 0 0 1-3.36-.92l-.24-.14-2.5.65.67-2.43-.16-.25a6.59 6.59 0 1 1 12.22-3.5 6.6 6.6 0 0 1-6.62 6.59zm3.62-4.94c-.2-.1-1.18-.58-1.36-.65-.18-.07-.31-.1-.45.1-.13.2-.51.65-.63.78-.12.13-.23.15-.43.05a5.43 5.43 0 0 1-1.6-.99 5.99 5.99 0 0 1-1.1-1.38c-.12-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.12.13-.2.2-.33.07-.13.03-.25-.02-.35-.05-.1-.45-1.08-.62-1.48-.16-.39-.32-.34-.45-.34l-.38-.01a.74.74 0 0 0-.53.25c-.18.2-.7.68-.7 1.66 0 .98.71 1.93.81 2.06.1.13 1.4 2.13 3.39 2.99.47.2.84.32 1.13.42.47.15.91.13 1.25.08.38-.06 1.18-.48 1.34-.95.17-.46.17-.86.12-.94-.05-.08-.18-.13-.38-.23z"/>
+    </svg>
+  </a>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="container">
+
+      <div class="footer-big">
+        Vamos <span>construir</span> algo<br>juntos?
+      </div>
+
+      <div class="footer-grid">
+        <div>
+          <h4>// MMIT</h4>
+          <p>Mauricio Martins IT — sites, sistemas e soluções digitais que ajudam negócios a vender mais.</p>
+        </div>
+        <div>
+          <h4>// Navegação</h4>
+          <a href="#servicos">Serviços</a>
+          <a href="#projetos">Projetos</a>
+          <a href="#processo">Processo</a>
+          <a href="#contato">Contato</a>
+        </div>
+        <div>
+          <h4>// Conecte-se</h4>
+          <a :href="whatsappLink" target="_blank">WhatsApp</a>
+          <a :href="'mailto:'+contato.email">Email</a>
+          <a :href="contato.github" target="_blank">GitHub</a>
+          <a :href="contato.linkedin" target="_blank">LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 MMIT — Todos os direitos reservados</div>
+        <div>Construído com Vue · Hospedado com 💚</div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+const { createApp, computed, ref, reactive } = Vue;
+
+createApp({
+  setup() {
+    /* ============ DADOS DO MMIT ============ */
+    const contato = reactive({
+      whatsapp: "5511999999999",            // ⚠️ TROQUE pelo seu número (sem +, com DDI 55)
+      whatsappDisplay: "+55 (11) 99999-9999",
+      email: "contato@mmit.dev",            // ⚠️ TROQUE
+      github: "https://github.com/mmit",    // ⚠️ TROQUE
+      githubDisplay: "github.com/mmit",
+      linkedin: "https://linkedin.com/in/mauricio-martins"
+    });
+
+    const servicos = ref([
+      {
+        titulo: "Landing Page",
+        descricao: "Página única focada em conversão. Botão WhatsApp, formulário, design moderno. Ideal pra divulgar serviço ou produto.",
+        preco: "A partir de R$ 300"
+      },
+      {
+        titulo: "Site Institucional",
+        descricao: "Múltiplas páginas, blog, área de serviços, integração com WhatsApp e Google Analytics. Pra negócios que querem presença sólida.",
+        preco: "A partir de R$ 800"
+      },
+      {
+        titulo: "Sistema Web",
+        descricao: "Painéis administrativos, dashboards, sistemas de cadastro, automações. Sob medida pra cada operação.",
+        preco: "Sob consulta"
+      },
+      {
+        titulo: "Ajustes & Melhorias",
+        descricao: "Seu site precisa de uma reforma? Adicionar botão WhatsApp, corrigir formulário, melhorar layout. Resolve em horas.",
+        preco: "A partir de R$ 80"
+      },
+      {
+        titulo: "Otimização & SEO",
+        descricao: "Site lento ou invisível no Google? Otimização de performance, SEO técnico e configuração de Analytics.",
+        preco: "A partir de R$ 250"
+      },
+      {
+        titulo: "Suporte Mensal",
+        descricao: "Manutenção contínua, atualizações de conteúdo, backups, monitoramento. Seu site sempre no ar e atualizado.",
+        preco: "A partir de R$ 150/mês"
+      }
+    ]);
+
+    const techs = ref([
+      "Vue.js", "Node.js", "JavaScript", "TypeScript",
+      "HTML5", "CSS3", "Tailwind", "Git",
+      "MongoDB", "PostgreSQL", "REST APIs", "Vercel"
+    ]);
+
+    const projetos = ref([
+      { nome: "Landing — Barbearia Estilo", tipo: "Landing Page", ano: "2025" },
+      { nome: "Site — Advocacia M&T", tipo: "Institucional", ano: "2025" },
+      { nome: "Sistema — Controle Interno", tipo: "Sistema Web", ano: "2024" },
+      { nome: "Landing — Lanchonete do Bairro", tipo: "Landing Page", ano: "2024" },
+      { nome: "Portfolio — MMIT", tipo: "Portfolio", ano: "2024" }
+    ]);
+
+    const processo = ref([
+      { titulo: "Briefing", descricao: "Conversa inicial pelo WhatsApp pra entender seu negócio e objetivo." },
+      { titulo: "Proposta", descricao: "Envio escopo, prazo e valor. Aprovou? Começamos no mesmo dia." },
+      { titulo: "Desenvolvimento", descricao: "Construo o site com atualizações constantes pra você acompanhar." },
+      { titulo: "Entrega", descricao: "Site no ar, hospedagem configurada e treinamento de uso incluso." }
+    ]);
+
+    /* ============ LÓGICA ============ */
+    const form = reactive({ nome: "", telefone: "", tipo: "", mensagem: "" });
+    const enviado = ref(false);
+
+    const whatsappLink = computed(() => {
+      const msg = encodeURIComponent("Olá Mauricio! Vi seu site e gostaria de conversar sobre um projeto.");
+      return `https://wa.me/${contato.whatsapp}?text=${msg}`;
+    });
+
+    function enviarFormulario() {
+      const texto = `*Novo contato — MMIT*%0A%0A` +
+                    `*Nome:* ${form.nome}%0A` +
+                    `*WhatsApp:* ${form.telefone}%0A` +
+                    `*Tipo:* ${form.tipo}%0A` +
+                    `*Mensagem:* ${form.mensagem || '-'}`;
+      const url = `https://wa.me/${contato.whatsapp}?text=${texto}`;
+
+      enviado.value = true;
+      setTimeout(() => {
+        window.open(url, '_blank');
+        form.nome = ''; form.telefone = ''; form.tipo = ''; form.mensagem = '';
+        setTimeout(() => enviado.value = false, 2500);
+      }, 600);
+    }
+
+    return { contato, servicos, techs, projetos, processo, form, enviado, whatsappLink, enviarFormulario };
+  }
+}).mount('#app');
+</script>
+</body>
+</html>
